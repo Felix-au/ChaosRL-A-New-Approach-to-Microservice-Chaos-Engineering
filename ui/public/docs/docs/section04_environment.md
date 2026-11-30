@@ -70,9 +70,9 @@ The following table records the key verified facts established for Stage 4:
 
 Figure 1 illustrates the comparative episode returns of the Damage Maximizer Probe versus a baseline Random agent across reward formulations $R_1$, $R_2$, and $R_3$. Figure 2 proves that observation node feature dimensions scale strictly linearly as $\mathcal{O}(N)$ without memory blowup.
 
-![Reward Function Safety Comparison](figures/stage4_reward_comparison.png)
+![Reward Function Safety Comparison](figures/stage4_reward_comparison_v2.png)
 
-![Observation Scaling vs N](figures/stage4_observation_scaling.png)
+![Observation Scaling vs N](figures/stage4_observation_scaling_v2.png)
 
 The quantitative results of the reward safety probe are tabulated below:
 

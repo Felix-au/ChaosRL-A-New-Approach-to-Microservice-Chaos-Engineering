@@ -44,9 +44,9 @@ The verified quantitative facts established during Stage 8 model selection and e
 
 Figure 1 illustrates the Top 5 selected models under the family diversity constraint. Figure 2 compares the validation discovery efficiency of the three meta-ensembles against the best single agent.
 
-![Top 5 Diversity Selection](figures/stage8_top5_diversity_selection.png)
+![Top 5 Diversity Selection](figures/stage8_top5_diversity_selection_v2.png)
 
-![Ensemble vs Single Discovery](figures/stage8_ensemble_vs_single_discovery.png)
+![Ensemble vs Single Discovery](figures/stage8_ensemble_vs_single_discovery_v2.png)
 
 The complete cryptographic freeze manifest is tabulated below:
 

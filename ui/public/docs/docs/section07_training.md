@@ -49,9 +49,9 @@ The verified empirical facts established during Stage 7 training and automated t
 
 Figure 1 illustrates the comparative validation AUDC performance across all 12 candidates averaged over three random seeds. Figure 2 displays the pre-tuning versus post-tuning AUDC deltas across tuned models.
 
-![Candidate Validation Ranking](figures/stage7_training_curves.png)
+![Candidate Validation Ranking](figures/stage7_training_curves_v2.png)
 
-![Automated Tuning Delta](figures/stage7_tuning_progress.png)
+![Automated Tuning Delta](figures/stage7_tuning_progress_v2.png)
 
 The complete candidate training summary across all 12 candidates is tabulated below:
 

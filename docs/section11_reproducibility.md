@@ -56,9 +56,9 @@ The complete file inventory and artifact verification matrix is tabulated below:
 
 Figure 1 illustrates the hardware resource utilization during full multi-seed execution. Figure 2 visualizes the end-to-end execution pipeline from raw calibration data to locked final evaluation.
 
-![Resource Utilization](figures/stage1_budget_allocation.png)
+![Resource Utilization](figures/stage1_budget_allocation_v2.png)
 
-![Pipeline Flow](figures/stage1_architecture_flow.png)
+![Pipeline Flow](figures/stage1_architecture_flow_ai.jpg)
 
 ## 5. Figure Captions
 

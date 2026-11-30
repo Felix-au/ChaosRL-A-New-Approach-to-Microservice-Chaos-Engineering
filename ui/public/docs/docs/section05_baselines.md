@@ -51,9 +51,9 @@ The verified quantitative facts established during the Stage 5 baseline evaluati
 
 Figure 1 illustrates the comparative discovery curves over the 100-step experiment budget. Figure 2 visualizes the safety versus discovery trade-off across all seven baselines.
 
-![Baseline Discovery Curves](figures/stage5_baseline_discovery_curves.png)
+![Baseline Discovery Curves](figures/stage5_baseline_discovery_curves_v2.png)
 
-![Damage vs. Discovery](figures/stage5_baseline_damage_vs_discovery.png)
+![Damage vs. Discovery](figures/stage5_baseline_damage_vs_discovery_v2.png)
 
 The full baseline benchmark performance across validation systems is tabulated below:
 

@@ -1,6 +1,6 @@
 # ChaosRL: Autonomous Reinforcement Learning for Vulnerability Discovery in Calibrated Microservice Architectures
 
-**Author:** Antigravity Autonomous Systems Research  
+**Author:** Harshit Soni (Felix-au) & Aarav Pratap Singh  
 **Date:** October 2026  
 **Repository:** `c:\Users\Felix\Desktop\chaos final`  
 **License:** MIT Open Source  

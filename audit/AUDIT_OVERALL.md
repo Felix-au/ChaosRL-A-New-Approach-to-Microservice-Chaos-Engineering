@@ -244,25 +244,25 @@ Under Phase P5, the evaluation was scaled from the original $n=10$ test cohort t
 
 The figures below represent the re-evaluated experimental curves:
 
-![Extended Scale 100 Comparison](figures/extended_scale100_comparison.png)
+![Extended Scale 100 Comparison](figures/extended_scale100_comparison_v2.png)
 **Figure 1: Weakness Discovery Curves on Scale 100 Combined Cohort ($n=30$ Systems)**  
 *(1) What the reader sees: Mean discovery curves with $\pm 0.5 \sigma$ error bands for Chaos Monkey, Heuristic Expert, ChaosRL Top-1, and Ensemble across $B=100$ steps.*  
 *(2) What it implies: Chaos Monkey achieves an early discovery advantage due to container termination concentration, after which all policies plateau.*  
 *(3) Traceability: Generated autonomously by `audit/run_extended_evaluation.py`; saved to `audit/figures/extended_scale100_comparison.png`.*
 
-![Extended Multi-Scale Scaling](figures/extended_multiscale_scaling.png)
+![Extended Multi-Scale Scaling](figures/extended_multiscale_scaling_v2.png)
 **Figure 2: Multi-Scale Scaling Performance ($N \in \{20, 100, 300, 500\}$)**  
 *(1) What the reader sees: Bar chart of normalized AUDC across four scale tiers for Chaos Monkey vs. ChaosRL Ensemble.*  
 *(2) What it implies: Severe performance collapse at $N=500$ for all algorithms due to action space dilution.*  
 *(3) Traceability: Saved to `audit/figures/extended_multiscale_scaling.png`.*
 
-![Statistical Power Curve](figures/extended_statistical_power.png)
+![Statistical Power Curve](figures/extended_statistical_power_v2.png)
 **Figure 3: Statistical Power Curves ($n=10$ vs $n=30$)**  
 *(1) What the reader sees: Post-hoc power curves as a function of Cohen's $d$ effect size for $n=10, 20, 30$ systems at $\alpha = 0.05$.*  
 *(2) What it implies: Tripling the sample size to $n=30$ achieves $> 80\%$ power for moderate effect sizes ($d \ge 0.6$).*  
 *(3) Traceability: Generated via non-central t-distribution in `audit/run_extended_evaluation.py`.*
 
-![Safety vs Discovery Trade-off](figures/extended_damage_tradeoff.png)
+![Safety vs Discovery Trade-off](figures/extended_damage_tradeoff_v2.png)
 **Figure 4: Safety vs. Discovery Efficiency on Combined Cohort ($n=30$ Systems)**  
 *(1) What the reader sees: Scatter plot of cumulative severity-weighted damage versus weakness recall across all 11 evaluated methods.*  
 *(2) What it implies: ChaosRL Top-1 and Ensemble achieve balanced safety, whereas unconstrained Borda Rank incurs catastrophic damage ($> 6\times 10^6$).*  

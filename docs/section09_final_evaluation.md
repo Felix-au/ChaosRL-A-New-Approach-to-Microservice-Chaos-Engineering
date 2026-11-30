@@ -74,15 +74,15 @@ The budget sweep and ablation studies are summarized below:
 
 Figure 1 illustrates weakness discovery trajectories over the 100-step budget. Figure 2 visualizes the safety versus discovery trade-off. Figure 3 illustrates cross-scale generalization. Figure 4 shows weakness recall across varying experiment budgets. Figure 5 depicts the reward ablation study.
 
-![Discovery Curves](figures/stage9_discovery_curves_all_methods.png)
+![Discovery Curves](figures/stage9_discovery_curves_all_methods_v2.png)
 
-![Damage vs Discovery](figures/stage9_damage_vs_discovery_final.png)
+![Damage vs Discovery](figures/stage9_damage_vs_discovery_final_v2.png)
 
-![Scale Generalization](figures/stage9_scale_generalization.png)
+![Scale Generalization](figures/stage9_scale_generalization_v2.png)
 
-![Budget Sweep Curves](figures/stage9_budget_sweep_curves.png)
+![Budget Sweep Curves](figures/stage9_budget_sweep_curves_v2.png)
 
-![Ablation Comparison](figures/stage9_ablation_comparison.png)
+![Ablation Comparison](figures/stage9_ablation_comparison_v2.png)
 
 ## 5. Figure Captions
 

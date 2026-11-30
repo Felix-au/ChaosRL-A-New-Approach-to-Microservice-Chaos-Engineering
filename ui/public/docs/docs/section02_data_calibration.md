@@ -53,9 +53,9 @@ The following table summarizes the verified facts recorded in the central regist
 
 Figure 1 illustrates the empirical cumulative distribution functions (ECDF) comparing the empirical fit partition, empirical held-out partition, and the calibrated parametric model across all five fault types. Figure 2 compares mean latency amplification ratios across systems.
 
-![Empirical Calibration Distributions](figures/stage2_calibration_distributions.png)
+![Empirical Calibration Distributions](figures/stage2_calibration_distributions_v2.png)
 
-![Empirical Latency Amplification Across Systems](figures/stage2_empirical_latency_by_system.png)
+![Empirical Latency Amplification Across Systems](figures/stage2_empirical_latency_v2.png)
 
 The statistical distribution fitting metrics and held-out validation results are presented in the table below:
 

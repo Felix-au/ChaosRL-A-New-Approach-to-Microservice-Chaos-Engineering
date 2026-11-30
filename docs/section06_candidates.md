@@ -48,9 +48,9 @@ The verified empirical facts established during Stage 6 smoke testing and cross-
 
 Figure 1 illustrates the measured execution throughput across all 12 candidates. Figure 2 visualizes the parameter counts for each model against the 1,000,000 CPU parameter constraint.
 
-![Candidate Throughput](figures/stage6_candidate_throughput.png)
+![Candidate Throughput](figures/stage6_candidate_throughput_v2.png)
 
-![Candidate Parameter Counts](figures/stage6_candidate_parameter_counts.png)
+![Candidate Parameter Counts](figures/stage6_candidate_parameter_counts_v2.png)
 
 The quantitative smoke benchmark results across all 12 candidates are tabulated below:
 

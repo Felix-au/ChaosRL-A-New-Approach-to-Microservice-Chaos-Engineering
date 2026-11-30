@@ -48,9 +48,9 @@ The formal answers and verdicts for research questions RQ1 through RQ4 are tabul
 
 Figure 1 illustrates the feature importance rankings across candidate models. Figure 2 visualizes the vulnerability discovery trade-off by architectural scale.
 
-![Feature Importance](figures/stage9_scale_generalization.png)
+![Feature Importance](figures/stage9_scale_generalization_v2.png)
 
-![Ablation Comparison](figures/stage9_ablation_comparison.png)
+![Ablation Comparison](figures/stage9_ablation_comparison_v2.png)
 
 ## 5. Figure Captions
 

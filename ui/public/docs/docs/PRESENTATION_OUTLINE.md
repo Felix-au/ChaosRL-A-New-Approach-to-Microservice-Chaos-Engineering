@@ -21,7 +21,7 @@ This outline specifies an 8-to-10 slide presentation deck summarizing ChaosRL fo
 
 ### Slide 3: Grounded in Reality: Data-Calibrated Simulation
 - **Title:** The ChaosRL Discrete-Time Aggregate Simulator
-- **Visuals:** [Figure: stage1_architecture_flow](figures/stage1_architecture_flow.png) and calibration distribution fits.
+- **Visuals:** [Figure: stage1_architecture_flow](figures/stage1_architecture_flow_ai.jpg) and calibration distribution fits.
 - **Key Message:** Fast discrete-time simulation ($> 1,000$ experiments/min) calibrated against empirical telemetry from 375 real microservice outage cases (RCAEval: Sock Shop, Train Ticket, Online Boutique).
 - **Takeaway:** Enables thorough multi-seed RL training and rigorous benchmarking without million-dollar cloud bills.
 
@@ -43,7 +43,7 @@ This outline specifies an 8-to-10 slide presentation deck summarizing ChaosRL fo
 
 ### Slide 6: Main Evaluation Results (RQ1 & RQ2)
 - **Title:** Empirical Discovery Performance: The Reality of Scale 100
-- **Visuals:** [Figure: stage9_discovery_curves_all_methods](figures/stage9_discovery_curves_all_methods.png) with 95% bootstrap confidence intervals, and [Table: a13_extended_scale100_comparison](../audit/tables/a13_extended_scale100_comparison.md).
+- **Visuals:** [Figure: stage9_discovery_curves_all_methods](figures/stage9_discovery_curves_all_methods_v2.png) with 95% bootstrap confidence intervals, and [Table: a13_extended_scale100_comparison](../audit/tables/a13_extended_scale100_comparison.md).
 - **Key Message:** On standard layered topologies ($N=100$), Chaos Monkey achieved AUDC of $0.0853$ vs. ChaosRL Top-1 and Ensemble at $0.0500$ ($p = 1.0000$, not statistically significant). However, ChaosRL excels in two critical operating regimes: (1) low experiment budgets ($B \le 25$) where TreeRanker achieves $> 0.10$ recall while Chaos Monkey achieves $0.00$, and (2) tabular topological ranking (TreeRanker / C12) decisively outperforming deep RL policies.
 - **Defend-This Speaker Notes:**
   - *"Why did Chaos Monkey remain competitive?"* Chaos Monkey concentrates 100% of its budget on container terminations, which reliably trigger cascading timeouts on single-replica services. In contrast, flat RL policies dilute exploration across 1,800 actions including low-impact latency and CPU stress.
@@ -53,7 +53,7 @@ This outline specifies an 8-to-10 slide presentation deck summarizing ChaosRL fo
 
 ### Slide 7: Out-of-Distribution Generalization (RQ4)
 - **Title:** Generalization Frontiers: Topological Transfer vs. Scale Dilution
-- **Visuals:** [Figure: stage9_scale_generalization](figures/stage9_scale_generalization.png) and [Table: a13_extended_family_m](../audit/tables/a13_extended_family_m.md).
+- **Visuals:** [Figure: stage9_scale_generalization](figures/stage9_scale_generalization_v2.png) and [Table: a13_extended_family_m](../audit/tables/a13_extended_family_m.md).
 - **Key Message:** Generalization reveals a stark dichotomy:
   1. **Topological Transfer (Family M Mesh):** Confirmed. On dense mesh graphs, ChaosRL Ensemble achieved an AUDC of $0.0448$ and weakness recall of $0.1250$, outperforming Chaos Monkey ($0.0469$ recall) by $2.66\times$.
   2. **Hyperscale Dilution ($N=500$):** Refuted. When scaled to 500 services, the action space expands to $9,000$ discrete actions, causing discovery performance to collapse ($< 0.005$ AUDC) for both learned policies and random baselines.

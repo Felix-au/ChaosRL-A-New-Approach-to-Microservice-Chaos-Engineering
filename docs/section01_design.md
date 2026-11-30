@@ -52,9 +52,9 @@ The following verified facts and figures document the research design, budget al
 
 The structural dataflow of the experimental loop is visualized in Figure 1, while Figure 2 depicts the compute budget distribution across the research lifecycle.
 
-![ChaosRL Experiment Loop Architecture](figures/stage1_architecture_flow.png)
+![ChaosRL Experiment Loop Architecture](figures/stage1_architecture_flow_ai.jpg)
 
-![ChaosRL Compute Budget Allocation Plan](figures/stage1_budget_allocation.png)
+![ChaosRL Compute Budget Allocation Plan](figures/stage1_budget_allocation_v2.png)
 
 The pre-registered research hypotheses and evaluation metrics are tabulated below:
 

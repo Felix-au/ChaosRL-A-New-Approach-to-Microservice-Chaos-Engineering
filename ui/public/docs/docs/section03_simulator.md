@@ -68,9 +68,9 @@ The following table records the quantitative facts established for Stage 3:
 
 Figure 1 illustrates the empirical dynamics of all six fault types, demonstrating that each fault triggers a distinct physical impact. Figure 2 demonstrates a cascading retry storm where downstream latency triggers upstream retries, amplifying load and driving the gateway into an SLO violation.
 
-![Six Fault Types Dynamics](figures/stage3_fault_effects.png)
+![Six Fault Types Dynamics](figures/stage3_fault_effects_v2.png)
 
-![Cascading Retry Storm Demonstration](figures/stage3_retry_storm_demonstration.png)
+![Cascading Retry Storm Demonstration](figures/stage3_retry_storm_v2.png)
 
 Throughput benchmark results across scales are detailed in the table below:
 
