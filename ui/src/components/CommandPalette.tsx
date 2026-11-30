@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import MiniSearch from 'minisearch';
-import { Search, FileText, Compass, Cpu, X, ArrowRight } from 'lucide-react';
+import { Search, FileText, Compass, X, ArrowRight } from 'lucide-react';
 import { SearchDocEntry, TabId } from '../types';
 
 interface CommandPaletteProps {
@@ -22,7 +22,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize MiniSearch engine
   const miniSearch = useMemo(() => {
     if (!docsIndex.length) return null;
     const ms = new MiniSearch({
@@ -38,7 +37,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return ms;
   }, [docsIndex]);
 
-  // Quick navigation destinations
   const quickTabs: Array<{ id: TabId; label: string; desc: string }> = [
     { id: 'overview', label: 'Overview', desc: 'Project architecture, hook, failure cascade' },
     { id: 'approach', label: 'Approach', desc: 'Simulator physics, calibration, Gym env' },
@@ -52,7 +50,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     { id: 'docs', label: 'Docs Library', desc: 'Complete research papers, audit reports, and postmortem' }
   ];
 
-  // Perform search
   const results = useMemo(() => {
     if (!query.trim()) {
       return quickTabs.map((t) => ({
@@ -64,7 +61,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       }));
     }
 
-    // Filter tabs first
     const matchedTabs = quickTabs
       .filter((t) => t.label.toLowerCase().includes(query.toLowerCase()) || t.desc.toLowerCase().includes(query.toLowerCase()))
       .map((t) => ({
@@ -75,7 +71,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         category: 'Navigation'
       }));
 
-    // Query MiniSearch docs
     let docMatches: any[] = [];
     if (miniSearch) {
       const searchRes = miniSearch.search(query);
@@ -101,7 +96,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     }
   }, [isOpen]);
 
-  // Handle keyboard arrow navigation & enter
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -136,11 +130,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/85 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-2xl rounded-2xl border border-amber-500/40 bg-[#101013] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-slate-800 bg-slate-950/60">
-          <Search size={18} className="text-slate-400 mr-3" />
+        <div className="flex items-center px-4 py-3.5 border-b border-amber-500/20 bg-[#09090b]">
+          <Search size={18} className="text-amber-400 mr-3" />
           <input
             ref={inputRef}
             type="text"
@@ -150,9 +144,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setSelectedIndex(0);
             }}
             placeholder="Search documentation, methods, tables, or jump to tab... (ESC to close)"
-            className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
           />
-          <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-200 rounded">
+          <button onClick={onClose} className="p-1 text-zinc-400 hover:text-zinc-200 rounded">
             <X size={16} />
           </button>
         </div>
@@ -160,42 +154,43 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {/* Results List */}
         <div className="overflow-y-auto p-2 space-y-1">
           {results.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No matching documents or tabs found.</div>
+            <div className="p-8 text-center text-xs text-zinc-500">No matching documents or tabs found.</div>
           ) : (
             results.map((item, idx) => (
               <div
                 key={idx}
                 onClick={() => handleSelect(item)}
                 onMouseEnter={() => setSelectedIndex(idx)}
-                className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-colors ${
-                  idx === selectedIndex ? 'bg-brand-500/15 border border-brand-500/30' : 'hover:bg-slate-800/50 border border-transparent'
+                className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-colors border ${
+                  idx === selectedIndex
+                    ? 'bg-amber-500/15 border-amber-500/40'
+                    : 'hover:bg-white/[0.03] border-transparent'
                 }`}
               >
-                <div className="mt-0.5 p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                  {item.type === 'tab' ? <Compass size={15} className="text-brand-400" /> : <FileText size={15} className="text-sky-400" />}
+                <div className="mt-0.5 p-1.5 rounded-lg bg-[#18181d] border border-amber-500/20 text-zinc-300">
+                  {item.type === 'tab' ? <Compass size={15} className="text-amber-400" /> : <FileText size={15} className="text-amber-300" />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-100 truncate">{item.title}</span>
-                    <span className="text-[10px] font-mono uppercase text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-zinc-100 truncate">{item.title}</span>
+                    <span className="text-[10px] font-mono uppercase text-amber-300/80 bg-[#09090b] px-2 py-0.5 rounded border border-amber-500/20 shrink-0">
                       {item.category}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 line-clamp-2 mt-0.5">{item.snippet}</p>
+                  <p className="text-xs text-zinc-400 line-clamp-2 mt-0.5">{item.snippet}</p>
                 </div>
-                {idx === selectedIndex && <ArrowRight size={14} className="text-brand-400 self-center shrink-0" />}
+                {idx === selectedIndex && <ArrowRight size={14} className="text-amber-400 self-center shrink-0" />}
               </div>
             ))
           )}
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
-          <span>Navigate with <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">↑</kbd> <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">↓</kbd></span>
-          <span>Select with <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Enter</kbd></span>
+        <div className="px-4 py-2 bg-[#09090b] border-t border-amber-500/20 flex items-center justify-between text-[11px] text-zinc-500">
+          <span>Navigate with <kbd className="px-1.5 py-0.5 bg-[#18181d] border border-zinc-700 rounded text-zinc-300">↑</kbd> <kbd className="px-1.5 py-0.5 bg-[#18181d] border border-zinc-700 rounded text-zinc-300">↓</kbd></span>
+          <span>Select with <kbd className="px-1.5 py-0.5 bg-[#18181d] border border-zinc-700 rounded text-zinc-300">Enter</kbd></span>
         </div>
       </div>
     </div>
   );
 };
-

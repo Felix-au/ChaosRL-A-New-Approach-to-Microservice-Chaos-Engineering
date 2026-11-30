@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -8,7 +8,7 @@ import {
   ColumnDef,
   SortingState
 } from '@tanstack/react-table';
-import { ArrowUpDown, ArrowUp, ArrowDown, Download, Search, Sparkles, AlertCircle, Info, CheckCircle2 } from 'lucide-react';
+import { ArrowUpDown, ArrowUp, ArrowDown, Download, Search, Sparkles, AlertCircle, Info } from 'lucide-react';
 import { InsightRuleResult } from '../insight/engine';
 
 interface DataTableProps<T extends Record<string, any>> {
@@ -63,54 +63,54 @@ export function DataTable<T extends Record<string, any>>({
   };
 
   return (
-    <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur-sm shadow-lg">
+    <div className="space-y-4 gold-card p-5">
       {/* Table Header Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-amber-500/20">
         <div>
-          {title && <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">{title}</h3>}
-          <span className="text-xs text-slate-400">Displaying {table.getRowModel().rows.length} methods and baselines</span>
+          {title && <h3 className="text-base font-bold text-white flex items-center gap-2">{title}</h3>}
+          <span className="text-xs text-zinc-400">Displaying {table.getRowModel().rows.length} methods and baselines</span>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-64">
-            <Search className="absolute left-3 top-2.5 text-slate-500" size={14} />
+            <Search className="absolute left-3 top-2.5 text-zinc-500" size={14} />
             <input
               type="text"
               value={globalFilter ?? ''}
               onChange={(e) => setGlobalFilter(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
+              className="w-full bg-[#070709] border border-amber-500/25 rounded-lg pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-amber-400 transition-colors"
             />
           </div>
           <button
             onClick={exportCSV}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#18181d] hover:bg-amber-500/15 text-amber-200 border border-amber-500/30 rounded-lg text-xs font-medium transition-colors"
             title="Export CSV"
           >
-            <Download size={14} />
+            <Download size={14} className="text-amber-400" />
             <span>CSV</span>
           </button>
         </div>
       </div>
 
       {/* Main Table */}
-      <div className="overflow-x-auto rounded-lg border border-slate-800">
+      <div className="overflow-x-auto rounded-xl border border-amber-500/20 bg-[#09090b]">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id} className="bg-slate-950/90 text-slate-300 border-b border-slate-800">
+              <tr key={headerGroup.id} className="bg-[#121216] text-amber-200 border-b border-amber-500/25">
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="py-3 px-4 font-semibold select-none cursor-pointer hover:text-brand-400 transition-colors"
+                    className="py-3 px-4 font-semibold select-none cursor-pointer hover:text-amber-300 transition-colors"
                     onClick={header.column.getToggleSortingHandler()}
                   >
                     <div className="flex items-center gap-1.5">
                       {flexRender(header.column.columnDef.header, header.getContext())}
                       {{
-                        asc: <ArrowUp size={12} className="text-brand-400" />,
-                        desc: <ArrowDown size={12} className="text-brand-400" />
-                      }[header.column.getIsSorted() as string] ?? <ArrowUpDown size={11} className="text-slate-600" />}
+                        asc: <ArrowUp size={12} className="text-amber-400" />,
+                        desc: <ArrowDown size={12} className="text-amber-400" />
+                      }[header.column.getIsSorted() as string] ?? <ArrowUpDown size={11} className="text-zinc-600" />}
                     </div>
                   </th>
                 ))}
@@ -121,10 +121,10 @@ export function DataTable<T extends Record<string, any>>({
             {table.getRowModel().rows.map((row) => (
               <tr
                 key={row.id}
-                className="border-b border-slate-800/50 hover:bg-slate-800/40 transition-colors"
+                className="border-b border-zinc-800/60 hover:bg-amber-500/[0.04] transition-colors"
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="py-2.5 px-4 text-slate-300 font-mono">
+                  <td key={cell.id} className="py-2.5 px-4 text-zinc-300 font-mono">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
@@ -136,43 +136,43 @@ export function DataTable<T extends Record<string, any>>({
 
       {/* Dynamic Grounded Insight Box */}
       {insights.length > 0 && (
-        <div className="space-y-2 pt-2">
+        <div className="space-y-2.5 pt-2">
           {insights.map((ins) => (
             <div
               key={ins.ruleId}
-              className={`p-3.5 rounded-lg border text-xs leading-relaxed flex items-start gap-3 transition-all ${
+              className={`p-3.5 rounded-xl border text-xs leading-relaxed flex items-start gap-3 transition-all ${
                 ins.badgeType === 'success'
-                  ? 'bg-brand-950/30 border-brand-800/60 text-brand-200'
+                  ? 'bg-[#171309] border-amber-500/35 text-amber-100'
                   : ins.badgeType === 'info'
-                  ? 'bg-sky-950/30 border-sky-800/60 text-sky-200'
-                  : 'bg-amber-950/30 border-amber-800/60 text-amber-200'
+                  ? 'bg-[#121216] border-amber-500/25 text-zinc-200'
+                  : 'bg-[#1a130b] border-orange-500/35 text-orange-100'
               }`}
             >
               <div className="mt-0.5 shrink-0">
                 {ins.badgeType === 'success' ? (
-                  <Sparkles size={16} className="text-brand-400" />
+                  <Sparkles size={16} className="text-amber-400" />
                 ) : ins.badgeType === 'info' ? (
-                  <Info size={16} className="text-sky-400" />
+                  <Info size={16} className="text-amber-300" />
                 ) : (
-                  <AlertCircle size={16} className="text-amber-400" />
+                  <AlertCircle size={16} className="text-orange-400" />
                 )}
               </div>
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-100">{ins.headline}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-white">{ins.headline}</span>
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${
                       ins.badgeType === 'success'
-                        ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30'
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                         : ins.badgeType === 'info'
-                        ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        ? 'bg-zinc-800 text-amber-200 border-amber-500/30'
+                        : 'bg-orange-500/20 text-orange-300 border-orange-500/35'
                     }`}
                   >
                     {ins.badgeText}
                   </span>
                 </div>
-                <p className="text-slate-300">{ins.detail}</p>
+                <p className="text-zinc-300">{ins.detail}</p>
               </div>
             </div>
           ))}
@@ -181,4 +181,3 @@ export function DataTable<T extends Record<string, any>>({
     </div>
   );
 }
-

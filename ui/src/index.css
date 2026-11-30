@@ -4,24 +4,61 @@
 
 @layer base {
   body {
-    @apply antialiased overflow-x-hidden;
+    @apply antialiased overflow-x-hidden bg-[#070709] text-zinc-100;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 158, 11, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(217, 119, 6, 0.04), transparent);
+    background-attachment: fixed;
   }
 }
 
-/* Custom scrollbar */
+/* Charcoal & Gold architectural surface utilities */
+@layer components {
+  .gold-card {
+    @apply rounded-2xl border border-amber-500/25 bg-[#101013]/90 backdrop-blur-md transition-all;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.14), 0 8px 24px -6px rgba(0, 0, 0, 0.75);
+  }
+  .gold-card-hover:hover {
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 12px 32px -8px rgba(245, 158, 11, 0.12);
+  }
+  .gold-pill {
+    @apply border border-amber-500/35 bg-amber-500/10 text-amber-300;
+  }
+}
+
+/* Custom Charcoal & Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0f1d;
+  background: #070709;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #27272d;
   border-radius: 4px;
+  border: 1px solid rgba(245, 158, 11, 0.15);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3f3f46;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+/* KaTeX dark charcoal adjustments */
+.katex-display {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 0.75rem;
+  background: #0b0b0e;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.katex {
+  color: #fde68a;
+  font-size: 1.02em;
 }
 
 /* Tooltip & Popover animations */
@@ -33,4 +70,3 @@
 .animate-fade-in {
   animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-

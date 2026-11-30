@@ -8,15 +8,15 @@ interface DiscoveryCurvesChartProps {
 }
 
 const METHOD_COLORS: Record<string, string> = {
-  C12: '#22c55e',          // TreeRanker - Vibrant Green
-  e1_soft: '#38bdf8',      // Soft Vote - Light Blue
-  heuristic: '#eab308',    // Heuristic Expert - Amber
+  C12: '#fbbf24',          // TreeRanker - Burnished Gold
+  e1_soft: '#38bdf8',      // Soft Vote - Crisp Cyan
+  heuristic: '#34d399',    // Heuristic Expert - Emerald
   chaos_monkey: '#f43f5e', // Chaos Monkey - Rose
   chaos_monkey_2: '#fb7185',
   random_all: '#a855f7',   // Random-All - Purple
-  round_robin: '#64748b',  // Slate
-  bandit_ucb: '#f97316',   // Orange
-  oracle: '#10b981'        // Emerald
+  round_robin: '#71717a',  // Neutral Zinc
+  bandit_ucb: '#fb923c',   // Copper Orange
+  oracle: '#10b981'        // Emerald Reference
 };
 
 const METHOD_LABELS: Record<string, string> = {
@@ -40,7 +40,7 @@ export const DiscoveryCurvesChart: React.FC<DiscoveryCurvesChartProps> = ({ curv
     'e1_soft'
   ]);
 
-  if (!curvesData) return <div className="p-8 text-center text-slate-500">Loading curve data...</div>;
+  if (!curvesData) return <div className="p-8 text-center text-zinc-500">Loading curve data...</div>;
 
   const dataset = cohort === 'post_audit' ? curvesData.post_audit : curvesData.pre_audit;
   const availableMethods = Object.keys(dataset);
@@ -60,7 +60,7 @@ export const DiscoveryCurvesChart: React.FC<DiscoveryCurvesChartProps> = ({ curv
     if (!data) return;
 
     steps = data.steps;
-    const color = METHOD_COLORS[methodKey] || '#94a3b8';
+    const color = METHOD_COLORS[methodKey] || '#a1a1aa';
     const label = METHOD_LABELS[methodKey] || methodKey;
 
     // Mean Line
@@ -105,11 +105,11 @@ export const DiscoveryCurvesChart: React.FC<DiscoveryCurvesChartProps> = ({ curv
   const chartOption = {
     tooltip: {
       trigger: 'axis',
-      backgroundColor: '#0f172a',
-      borderColor: '#334155',
-      textStyle: { color: '#f8fafc', fontSize: 12 },
+      backgroundColor: '#101013',
+      borderColor: 'rgba(245, 158, 11, 0.4)',
+      textStyle: { color: '#f4f4f5', fontSize: 12 },
       formatter: (params: any[]) => {
-        let text = `<div class="font-bold text-xs pb-1 mb-1 border-b border-slate-700">Step ${params[0]?.name || ''}</div>`;
+        let text = `<div class="font-bold text-xs pb-1 mb-1 border-b border-amber-500/25 text-amber-300">Step ${params[0]?.name || ''}</div>`;
         params.forEach((p) => {
           if (!p.seriesName.includes('95% CI')) {
             text += `<div class="flex items-center justify-between gap-4 py-0.5 text-xs">
@@ -131,18 +131,18 @@ export const DiscoveryCurvesChart: React.FC<DiscoveryCurvesChartProps> = ({ curv
     xAxis: {
       type: 'category' as const,
       data: steps,
-      name: 'Experiment Step (Budget T=100)',
+      name: 'Experiment Step (Budget B=100)',
       nameLocation: 'middle' as const,
       nameGap: 28,
-      axisLine: { lineStyle: { color: '#334155' } },
-      axisLabel: { color: '#94a3b8', fontSize: 11 }
+      axisLine: { lineStyle: { color: '#35353b' } },
+      axisLabel: { color: '#a1a1aa', fontSize: 11 }
     },
     yAxis: {
       type: 'value' as const,
       name: 'Cumulative Vulnerabilities Found (Recall)',
-      axisLine: { lineStyle: { color: '#334155' } },
-      splitLine: { lineStyle: { color: '#1e293b' } },
-      axisLabel: { color: '#94a3b8', fontSize: 11 }
+      axisLine: { lineStyle: { color: '#35353b' } },
+      splitLine: { lineStyle: { color: '#1f1f24' } },
+      axisLabel: { color: '#a1a1aa', fontSize: 11 }
     },
     series
   };
@@ -150,19 +150,19 @@ export const DiscoveryCurvesChart: React.FC<DiscoveryCurvesChartProps> = ({ curv
   return (
     <div className="space-y-3">
       {/* Method filter chips */}
-      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-950/60 rounded-lg border border-slate-800">
-        <span className="text-xs font-semibold text-slate-400 mr-2">Visible Policies:</span>
+      <div className="flex flex-wrap items-center gap-1.5 p-2.5 bg-[#0c0c0f] rounded-xl border border-amber-500/25">
+        <span className="text-xs font-semibold text-amber-300/90 mr-2">Visible Policies:</span>
         {availableMethods.map((m) => {
           const isSelected = selectedMethods.includes(m);
-          const color = METHOD_COLORS[m] || '#94a3b8';
+          const color = METHOD_COLORS[m] || '#a1a1aa';
           return (
             <button
               key={m}
               onClick={() => toggleMethod(m)}
-              className={`px-2.5 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 border ${
                 isSelected
-                  ? 'bg-slate-800 text-slate-100 border border-slate-700 shadow-sm'
-                  : 'bg-slate-900/40 text-slate-500 border border-transparent hover:text-slate-300'
+                  ? 'bg-[#1a1a1f] text-zinc-100 border-amber-500/40 shadow-sm'
+                  : 'bg-transparent text-zinc-500 border-transparent hover:text-zinc-300'
               }`}
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />

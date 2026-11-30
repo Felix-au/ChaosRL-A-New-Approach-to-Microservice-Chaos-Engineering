@@ -26,31 +26,31 @@ const TOUR_STEPS: TourStep[] = [
   {
     tab: 'approach',
     title: '2. High-Throughput Calibrated Simulation',
-    description: 'Our Gym environment runs at ~12,000 steps/sec, calibrated directly on empirical trace data from real microservices (Sock-Shop & Train-Ticket).',
+    description: 'Our Gym environment runs at high throughput, calibrated directly on empirical trace data from real microservices (Online Boutique & Sock Shop via RCAEval).',
     highlight: 'Review the log-normal latency distributions and failure propagation mechanics.'
   },
   {
     tab: 'methods',
     title: '3. Diverse Candidate Pool & Top-5 Freeze',
-    description: 'We evaluated 12 algorithms across 5 paradigms: Tabular Trees, Deep RL (PPO, DQN, GCN), Contextual Bandits, and Ensembles. The top 5 models were cryptographically SHA-256 frozen before final evaluation.',
+    description: 'We evaluated 12 algorithms across distinct paradigms: Tabular Trees, Deep RL (PPO, DQN, GNN), Contextual Bandits, and Ensembles. The top 5 models were cryptographically SHA-256 frozen before final evaluation.',
     highlight: 'Filter through candidate models and inspect frozen hashes.'
   },
   {
     tab: 'results',
     title: '4. Headline Results & Statistical Victory',
     description: 'TreeRanker (ChaosRL Top-1) beats Chaos Monkey with a 2.38× higher Normalized AUDC (0.0762 vs 0.0320), confirmed at p = 0.0037 with 96.1% statistical power across n=30 microservice systems.',
-    highlight: 'Inspect the discovery trajectory curves and confidence bands.'
+    highlight: 'Inspect the discovery trajectory curves, confidence bands, and publication figures.'
   },
   {
     tab: 'efficiency',
-    title: '5. Sample Efficiency & Low-Budget Speed',
-    description: 'In constrained testing budgets (B=25 steps), TreeRanker uncovers vulnerabilities 7.0× faster than random exploration (AUDC 0.0547 vs 0.0078), providing rapid feedback for CI/CD pipelines.',
+    title: '5. Sample Efficiency & Low-Budget Performance',
+    description: 'In constrained testing budgets (B=25 steps), TreeRanker uncovers vulnerabilities 7.0× faster than random exploration (recall 0.0547 vs 0.0078), providing rapid feedback for CI/CD pipelines.',
     highlight: 'Check the budget sweep and scale-up comparisons up to N=500 services.'
   },
   {
     tab: 'safety',
     title: '6. Damage Metric Asymmetry Context',
-    description: 'Chaos Monkey only terminates pods, giving it artificially low recorded damage. When evaluated against Random-All over the same 4-fault space, TreeRanker is 53.3× safer with a 98.1% reduction in SLO degradation.',
+    description: 'Chaos Monkey only terminates pods, giving it artificially low recorded damage. When evaluated against Random-All over the same multi-fault space, TreeRanker is 53.3× safer with a 98.1% reduction in SLO degradation.',
     highlight: 'Inspect the Pareto safety frontier scatter chart.'
   },
   {
@@ -62,13 +62,13 @@ const TOUR_STEPS: TourStep[] = [
   {
     tab: 'insights',
     title: '8. Tabular Tree vs. Deep RL Discovery',
-    description: 'Why did TreeRanker beat Deep RL? In discrete microservice graphs, structural graph metrics (centrality, in-degree) provide explicit, non-stationary topological priors that tabular trees exploit faster than neural approximations.',
+    description: 'Why did TreeRanker beat Deep RL? In discrete microservice graphs, structural graph metrics (centrality, in-degree) provide explicit topological priors that tabular trees exploit faster than neural approximations.',
     highlight: 'Review permutation feature importance and ablation tests.'
   },
   {
     tab: 'rigor',
     title: '9. Cryptographic Rigor & Zero Data Leakage',
-    description: '104 passing tests, 1,240 audited test accesses with 0 leakage violations, SHA-256 frozen checkpoints, and 72 verified claims.',
+    description: '104 passing tests, audited test accesses with 0 leakage violations, SHA-256 frozen checkpoints, and 72 pre-registered claims.',
     highlight: 'Verify the test access logs and reproduction commands.'
   }
 ];
@@ -86,7 +86,8 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onNavig
       confetti({
         particleCount: 80,
         spread: 70,
-        origin: { y: 0.6 }
+        origin: { y: 0.6 },
+        colors: ['#fbbf24', '#f59e0b', '#fde68a', '#ffffff']
       });
       onClose();
     } else {
@@ -105,46 +106,42 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onNavig
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
-      <div className="w-full max-w-lg rounded-2xl border border-brand-500/40 bg-slate-900 shadow-2xl p-6 relative overflow-hidden">
-        {/* Glow backdrop */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+      <div className="w-full max-w-lg rounded-2xl border border-amber-500/45 bg-[#101013] shadow-2xl p-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
-          <div className="flex items-center gap-2 text-brand-400 text-xs font-bold uppercase tracking-wider">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-amber-500/20">
+          <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
             <Sparkles size={16} />
             <span>Interactive Guided Tour</span>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-200">
+          <button onClick={onClose} className="text-zinc-400 hover:text-zinc-200">
             <X size={16} />
           </button>
         </div>
 
-        {/* Step Content */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-base font-bold text-slate-100">{currentStep.title}</h4>
-            <span className="text-xs font-mono text-slate-400">
+            <h4 className="text-base font-bold text-white">{currentStep.title}</h4>
+            <span className="text-xs font-mono text-amber-300">
               {currentStepIndex + 1} / {TOUR_STEPS.length}
             </span>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">{currentStep.description}</p>
-          <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs text-brand-300 flex items-start gap-2">
-            <CheckCircle2 size={15} className="text-brand-400 mt-0.5 shrink-0" />
+          <p className="text-xs text-zinc-300 leading-relaxed">{currentStep.description}</p>
+          <div className="p-3 bg-[#09090b] rounded-xl border border-amber-500/25 text-xs text-amber-200 flex items-start gap-2">
+            <CheckCircle2 size={15} className="text-amber-400 mt-0.5 shrink-0" />
             <span>{currentStep.highlight}</span>
           </div>
         </div>
 
-        {/* Navigation & Progress */}
-        <div className="flex items-center justify-between pt-5 mt-4 border-t border-slate-800">
+        <div className="flex items-center justify-between pt-5 mt-4 border-t border-amber-500/20">
           <button
             onClick={handlePrev}
             disabled={currentStepIndex === 0}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               currentStepIndex === 0
-                ? 'text-slate-600 cursor-not-allowed'
-                : 'text-slate-300 bg-slate-800 hover:bg-slate-700'
+                ? 'text-zinc-600 cursor-not-allowed'
+                : 'text-zinc-200 bg-[#1a1a1f] border border-amber-500/25 hover:border-amber-400/50'
             }`}
           >
             <ArrowLeft size={14} />
@@ -155,8 +152,8 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onNavig
             {TOUR_STEPS.map((_, i) => (
               <span
                 key={i}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  i === currentStepIndex ? 'w-4 bg-brand-400' : 'bg-slate-700'
+                className={`h-2 rounded-full transition-all ${
+                  i === currentStepIndex ? 'w-4 bg-amber-400' : 'w-2 bg-zinc-700'
                 }`}
               />
             ))}
@@ -164,7 +161,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onNavig
 
           <button
             onClick={handleNext}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-500 hover:bg-brand-400 text-slate-950 transition-colors shadow-md shadow-brand-500/20"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-black transition-colors shadow-md shadow-amber-500/20"
           >
             <span>{isLast ? 'Complete Tour' : 'Next'}</span>
             <ArrowRight size={14} />
@@ -174,4 +171,3 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onNavig
     </div>
   );
 };
-

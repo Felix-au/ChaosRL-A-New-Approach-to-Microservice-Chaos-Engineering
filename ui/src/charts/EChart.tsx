@@ -33,11 +33,12 @@ export const EChart: React.FC<EChartProps> = ({
       });
     }
 
-    // Apply dark styling defaults
+    // Apply charcoal & gold styling defaults
     const customizedOption = {
       backgroundColor: 'transparent',
       textStyle: {
-        fontFamily: 'Inter, system-ui, sans-serif'
+        fontFamily: 'Inter, system-ui, sans-serif',
+        color: '#d4d4d8'
       },
       ...option
     };
@@ -60,7 +61,7 @@ export const EChart: React.FC<EChartProps> = ({
     const url = chartInstance.current.getDataURL({
       type: 'png',
       pixelRatio: 2,
-      backgroundColor: '#0a0f1d'
+      backgroundColor: '#09090b'
     });
     const a = document.createElement('a');
     a.href = url;
@@ -69,18 +70,20 @@ export const EChart: React.FC<EChartProps> = ({
   };
 
   return (
-    <div className={`relative rounded-xl border border-slate-800 bg-slate-900/60 p-4 backdrop-blur-sm ${className}`}>
+    <div className={`relative gold-card p-4 ${className}`}>
       {/* Chart Toolbar */}
-      <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-800/80">
-        <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+      <div className="flex items-center justify-between pb-3 mb-2 border-b border-amber-500/20">
+        <h3 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
           {title && <span>{title}</span>}
         </h3>
         <div className="flex items-center gap-1.5">
           {tableData && tableColumns && (
             <button
               onClick={() => setShowTable(!showTable)}
-              className={`p-1.5 rounded text-xs flex items-center gap-1 transition-colors ${
-                showTable ? 'bg-brand-500/20 text-brand-400' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              className={`p-1.5 rounded-lg text-xs flex items-center gap-1 transition-colors border ${
+                showTable
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                  : 'text-zinc-400 border-transparent hover:text-amber-200 hover:bg-white/[0.05]'
               }`}
               title={showTable ? 'Show Chart' : 'Show Data Table'}
             >
@@ -89,14 +92,14 @@ export const EChart: React.FC<EChartProps> = ({
           )}
           <button
             onClick={handleDownload}
-            className="p-1.5 rounded text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-amber-200 hover:bg-white/[0.05] transition-colors"
             title="Download PNG"
           >
             <Download size={15} />
           </button>
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 rounded text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-amber-200 hover:bg-white/[0.05] transition-colors"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
           >
             {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
@@ -106,10 +109,10 @@ export const EChart: React.FC<EChartProps> = ({
 
       {/* Main Content: Chart or Accessible Table */}
       {showTable && tableData && tableColumns ? (
-        <div className="overflow-x-auto max-h-[360px] overflow-y-auto">
+        <div className="overflow-x-auto max-h-[360px] overflow-y-auto rounded-lg border border-amber-500/20">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950 text-slate-300 border-b border-slate-800 sticky top-0">
+              <tr className="bg-[#09090b] text-amber-200 border-b border-amber-500/25 sticky top-0">
                 {tableColumns.map((col) => (
                   <th key={col.key} className="py-2 px-3 font-semibold">
                     {col.label}
@@ -119,9 +122,9 @@ export const EChart: React.FC<EChartProps> = ({
             </thead>
             <tbody>
               {tableData.map((row, idx) => (
-                <tr key={idx} className="border-b border-slate-800/40 hover:bg-slate-800/40">
+                <tr key={idx} className="border-b border-zinc-800/60 hover:bg-amber-500/[0.04]">
                   {tableColumns.map((col) => (
-                    <td key={col.key} className="py-2 px-3 text-slate-300 font-mono">
+                    <td key={col.key} className="py-2 px-3 text-zinc-300 font-mono">
                       {typeof row[col.key] === 'number'
                         ? Number(row[col.key]).toFixed(4)
                         : String(row[col.key] ?? '')}
@@ -136,7 +139,7 @@ export const EChart: React.FC<EChartProps> = ({
         <div
           ref={chartRef}
           style={style}
-          className={`${isFullscreen ? 'fixed inset-4 z-50 bg-slate-950 p-6 rounded-2xl shadow-2xl border border-slate-700' : ''}`}
+          className={`${isFullscreen ? 'fixed inset-4 z-50 bg-[#09090b] p-6 rounded-2xl shadow-2xl border border-amber-500/40' : ''}`}
         />
       )}
     </div>
