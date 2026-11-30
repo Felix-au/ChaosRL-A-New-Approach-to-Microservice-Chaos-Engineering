@@ -3,7 +3,7 @@
 - **Audit Start Timestamp:** 2026-10-29T01:19:40+05:30
 - **Git Commit (Preserved Baseline):** `4ade4e9a10276817b483dc45ed42f51033e8c8c0` (branch: `master`)
 - **Git Working Tree Status:** Clean prior to audit directory initialization
-- **Python Version:** `3.14.7` (`C:\Users\Felix\AppData\Local\Programs\Python\Python314\python.exe`)
+- **Python Version:** `3.14.7` (Windows x64)
 - **Platform / OS:** `win32` (`nt`, Windows 11)
 - **Logical CPU Cores:** 12 (AMD Ryzen 5 5500U, 6 cores / 12 threads)
 - **Total RAM:** 13.85 GB (Available: 4.70 GB)

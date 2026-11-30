@@ -61,7 +61,7 @@ This document compiles 26 critical questions that peer reviewers, thesis examine
 **Answer:** Yes. The `Chaos Monkey (Faithful)` baseline randomly selects a single container/pod to terminate at each experiment step. It injects no network latency, no packet loss, and no resource exhaustion, replicating the exact operational semantics of Netflix's original open-source tool.
 
 #### Q15: How were baselines tuned to ensure fair comparison?
-**Answer:** Per Section 3 Integrity Rule 4, baselines receive tuning effort comparable to learned agents. The UCB bandit exploration parameter $c$ was grid-searched across validation systems. The Heuristic Expert leverages domain-expert topology rules (preferring hubs, single-replica services, and co-located instances). The Random-All baseline is granted the same compound fault capability (up to 2 faults) as the RL candidates.
+**Answer:** To ensure fair empirical comparison, baselines receive tuning effort comparable to learned agents. The UCB bandit exploration parameter $c$ was grid-searched across validation systems. The Heuristic Expert leverages domain-expert topology rules (preferring hubs, single-replica services, and co-located instances). The Random-All baseline is granted the same compound fault capability (up to 2 faults) as the RL candidates.
 
 #### Q16: Why is an Oracle included, and does it compete?
 **Answer:** The Oracle knows the exact planted weaknesses and systematically executes the minimal fault set to trigger them. It is included strictly as a theoretical upper bound (reference only) to quantify the gap between practical policies and perfect information. It never competes in candidate rankings.
@@ -77,7 +77,7 @@ This document compiles 26 critical questions that peer reviewers, thesis examine
 **Answer:** At each step on validation systems, the simulator state is cloned, and each top candidate's proposed action is executed in a counterfactual sandbox. The RF controller is trained on summary state features and candidate proposals to predict which member will successfully discover a weakness. It is trained strictly on validation systems and frozen before test execution.
 
 #### Q19: What if no ensemble outperforms the best single agent?
-**Answer:** Per Section 3 Integrity Rule 3, negative results are reported transparently. If soft voting (E1) or rank voting (E2) degrades performance compared to the single best model (e.g., due to signal dilution), we report the empirical delta and analyze the failure mode in Section 10.
+**Answer:** In accordance with transparent empirical reporting, negative results are reported transparently. If soft voting (E1) or rank voting (E2) degrades performance compared to the single best model (e.g., due to signal dilution), we report the empirical delta and analyze the failure mode in Section 10.
 
 ---
 

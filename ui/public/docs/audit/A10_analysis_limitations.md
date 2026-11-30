@@ -11,7 +11,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S10-01`: Formal evaluation of pre-registered hypotheses RQ1 through RQ4 against recorded test facts.
 - `CLM-S10-02`: Grounding of the four empirical failure modes in simulator dynamics and systems phenomena.
 - `CLM-S10-03`: Thorough documentation of simulation-to-reality gaps and threats to validity.
@@ -19,7 +19,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s10_analysis.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s10_analysis.py) executes four validation modules:
+The verification suite in [test_audit_s10_analysis.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s10_analysis.py) executes four validation modules:
 1. `test_t_s10_01_rq_verdict_reconciliation`: Loads verified values from `results/facts.json` and evaluates the formal falsifiable conditions pre-registered in `docs/section01_design.md`.
 2. `test_t_s10_02_failure_mode_documentation`: Validates documentation coverage for all four systems failure modes.
 3. `test_t_s10_03_threats_to_validity_completeness`: Confirms critical threats to validity (discrete-time modeling, action space scaling, and synthetic weakness catalogs) are explicitly analyzed.
@@ -39,7 +39,7 @@ The formal reconciliation of research questions against empirical test set evide
 *Caption (Table A10-1):*
 - **What the reader sees:** Pre-registered hypotheses for RQ1 through RQ4 compared side-by-side with original claims and verified empirical test evidence.
 - **What it implies:** Across the locked test evaluation, RQ1, RQ3, and RQ4 are refuted on the $n=10$ sample: learned agents did not outperform Chaos Monkey, ensembles provided zero gain over Top-1, and performance collapsed at $N=500$.
-- **Traceability link:** Pre-registered plan [preregistered_plan.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/preregistered_plan.md), facts [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json), and statistical tests [test_audit_s10_analysis.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s10_analysis.py#L15-L45).
+- **Traceability link:** Pre-registered plan [preregistered_plan.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/preregistered_plan.md), facts [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json), and statistical tests [test_audit_s10_analysis.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s10_analysis.py#L15-L45).
 
 The four identified systems failure modes are catalogued below:
 
@@ -53,7 +53,7 @@ The four identified systems failure modes are catalogued below:
 *Caption (Table A10-2):*
 - **What the reader sees:** Taxonomy of four empirical failure modes observed during test evaluations, detailing manifestation, affected families, root causes, and mitigations.
 - **What it implies:** Performance degradation at large scales ($N=500$) and compound weakness blindness stem from action space dilution and reward-risk trade-offs rather than software bugs.
-- **Traceability link:** Failure mode analysis in [section10_analysis_limitations.md](file:///c:/Users/Felix/Desktop/chaos%20final/docs/section10_analysis_limitations.md#L14-L20) and audit test [test_audit_s10_analysis.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s10_analysis.py#L48-L70).
+- **Traceability link:** Failure mode analysis in [section10_analysis_limitations.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/section10_analysis_limitations.md#L14-L20) and audit test [test_audit_s10_analysis.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s10_analysis.py#L48-L70).
 
 ## 5. Negative Controls & Stress Testing
 

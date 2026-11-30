@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S05-01`: Faithful Chaos Monkey restricts actions strictly to container kill faults (`intensity = MEDIUM`).
 - `CLM-S05-02`: Faithful Chaos Monkey achieves normalized AUDC of 0.0395 on validation systems.
 - `CLM-S05-03`: Chaos Monkey-2 achieves normalized AUDC of 0.0662.
@@ -20,7 +20,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s05_baselines.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s05_baselines.py) evaluates five operational dimensions:
+The verification suite in [test_audit_s05_baselines.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s05_baselines.py) evaluates five operational dimensions:
 1. `test_t_s05_01_baseline_action_compliance`: Verifies that Chaos Monkey executes only container kill actions, Round-Robin steps through sequential indices, and UCB Bandit updates mean rewards and counts.
 2. `test_t_s05_02_oracle_optimality_micro`: Tests Oracle agent on micro-systems ($N=6$), confirming targeted discovery of planted single and compound weaknesses.
 3. `test_t_s05_03_fairness_budgets_and_seeds`: Confirms that all baselines execute exactly 15 steps under budget 15 with zero step-count anomalies.
@@ -44,7 +44,7 @@ The constraint audit confirms that baseline implementations adhere to their desi
 *Caption (Table A05-1):*
 - **What the reader sees:** Policy constraints, action domains, and information boundaries across all seven evaluated non-learned baseline strategies.
 - **What it implies:** Baselines faithfully implement their respective specifications; non-oracle baselines operate with zero access to hidden weakness configurations.
-- **Traceability link:** Agent definitions in [baselines.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/agents/baselines/baselines.py#L12-L236) and audit verification in [test_audit_s05_baselines.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s05_baselines.py#L25-L65).
+- **Traceability link:** Agent definitions in [baselines.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/agents/baselines/baselines.py#L12-L236) and audit verification in [test_audit_s05_baselines.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s05_baselines.py#L25-L65).
 
 Performance metrics across the 20 validation systems are reproduced below:
 
@@ -61,7 +61,7 @@ Performance metrics across the 20 validation systems are reproduced below:
 *Caption (Table A05-2):*
 - **What the reader sees:** Recall, Area Under the Discovery Curve (AUDC), and collateral damage metrics across 20 validation systems (Scale 100, seeds 100,000..100,019) with 95% bootstrap confidence intervals.
 - **What it implies:** Faithful Chaos Monkey incurs minimal damage but achieves very low recall (7.5%) due to modality blindness; Heuristic Expert achieves the best non-oracle balance (AUDC 0.1054, Damage 262.54).
-- **Traceability link:** Original validation table [stage5_baseline_validation_results.csv](file:///c:/Users/Felix/Desktop/chaos%20final/docs/tables/stage5_baseline_validation_results.csv), facts [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json), and test [test_audit_s05_baselines.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s05_baselines.py#L70-L105).
+- **Traceability link:** Original validation table [stage5_baseline_validation_results.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/tables/stage5_baseline_validation_results.csv), facts [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json), and test [test_audit_s05_baselines.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s05_baselines.py#L70-L105).
 
 ## 5. Negative Controls & Stress Testing
 

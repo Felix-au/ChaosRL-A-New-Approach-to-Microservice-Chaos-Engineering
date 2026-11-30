@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S03-01`: Scale 20 simulation throughput exceeds 20,000 experiments per minute on single-core CPU execution.
 - `CLM-S03-02`: Scale 100 simulation throughput exceeds 7,000 experiments per minute.
 - `CLM-S03-03`: Scale 300 simulation throughput exceeds 2,400 experiments per minute.
@@ -20,7 +20,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The audit verification suite in [test_audit_s03_simulator.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s03_simulator.py) evaluates eight distinct invariant categories:
+The audit verification suite in [test_audit_s03_simulator.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s03_simulator.py) evaluates eight distinct invariant categories:
 1. `test_t_s03_01_determinism`: Evaluates two independent engine instances initialized with identical system seeds, confirming zero variance in p99 latency, cumulative damage, and discovered weakness IDs.
 2. `test_t_s03_02_steady_state_slo_compliance`: Monte Carlo evaluation across 50 independent topologies, checking that false alarm violations do not exceed $2\%$.
 3. `test_t_s03_03_monotonicity_load_vs_latency`: Evaluates ingress load scaling from 50 to 200 RPS to verify monotonic latency elevation.
@@ -46,7 +46,7 @@ The simulator physics audit confirms compliance across all fundamental behaviora
 *Caption (Table A03-1):*
 - **What the reader sees:** Verification results across six fundamental physical invariants of the discrete-time simulator engine.
 - **What it implies:** The simulation environment satisfies physical conservation laws, zero unprovoked steady-state false alarms, and 100% reachability of planted faults.
-- **Traceability link:** Code paths [engine.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/simulator/engine.py#L24-L60), [dynamics.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/simulator/dynamics.py#L66-L113), and test suite [test_audit_s03_simulator.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s03_simulator.py#L25-L160).
+- **Traceability link:** Code paths [engine.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/simulator/engine.py#L24-L60), [dynamics.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/simulator/dynamics.py#L66-L113), and test suite [test_audit_s03_simulator.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s03_simulator.py#L25-L160).
 
 Throughput measurements performed on the audit execution platform confirm that the engine exceeds the documented execution speed requirements:
 
@@ -60,7 +60,7 @@ Throughput measurements performed on the audit execution platform confirm that t
 *Caption (Table A03-2):*
 - **What the reader sees:** Simulator execution speed across microservice topologies spanning 20 to 300 nodes, comparing original documented throughput against independent audit benchmarks.
 - **What it implies:** Vectorized NumPy propagation scales near-linearly ($\mathcal{O}(N)$ to $\mathcal{O}(N^{1.1})$), executing over 770 simulation steps per second even on 100-node microservice clusters on single-thread CPU.
-- **Traceability link:** Original metrics in [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json), benchmark routine [benchmark_engine_throughput](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/simulator/engine.py#L102-L122), and audit test [test_audit_s03_simulator.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s03_simulator.py#L190-L225).
+- **Traceability link:** Original metrics in [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json), benchmark routine [benchmark_engine_throughput](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/simulator/engine.py#L102-L122), and audit test [test_audit_s03_simulator.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s03_simulator.py#L190-L225).
 
 ## 5. Negative Controls & Stress Testing
 
@@ -73,7 +73,7 @@ Deliberate corruption controls demonstrate the sensitivity of the test suite:
 
 ## 6. Discrepancy & Anomaly Analysis
 
-- **Observation Noise Addition:** In [dynamics.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/simulator/dynamics.py#L188), `np.abs(0.001 * np.random.randn(self.n))` is unconditionally added to the telemetry error rate even when `noise_std = 0.0`. While this models baseline telemetry instrumentation jitter, it means that unperturbed error rates are strictly non-zero ($\approx 0.035\%$), which is well below the $2\%$ SLO breach threshold.
+- **Observation Noise Addition:** In [dynamics.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/simulator/dynamics.py#L188), `np.abs(0.001 * np.random.randn(self.n))` is unconditionally added to the telemetry error rate even when `noise_std = 0.0`. While this models baseline telemetry instrumentation jitter, it means that unperturbed error rates are strictly non-zero ($\approx 0.035\%$), which is well below the $2\%$ SLO breach threshold.
 - **Compound Weakness Specification:** Discovered that compound weaknesses (`W004`) require simultaneous multi-fault injection across multiple targets. Single-fault probes correctly register as non-discoveries, confirming that the matcher does not accidentally trigger on partial or near-miss conditions.
 
 ## 7. Impact on Downstream Stages & System Safety

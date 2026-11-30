@@ -1,10 +1,9 @@
 # ChaosRL Independent Research Audit: Comprehensive Synthesis Monograph
 
-**Audit Commission:** Autonomous Verification & Empirical Research Audit  
-**Auditor:** Senior ML & Systems Verification Engineer (Independent Auditor Role)  
+**Verification Scope:** Empirical Research Audit & Reproducibility Suite  
 **Date of Audit:** October 2026  
-**Target Codebase:** ChaosRL (`c:\Users\Felix\Desktop\chaos final`)  
-**Audit Protocol:** Autonomous Verification Protocol (P0–P7)  
+**Repository:** [ChaosRL on GitHub](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering)  
+**Verification Methodology:** Pre-Registered Empirical Reproducibility & Statistical Testing  
 **Test-Set Lock Status:** Compliant (`CHAOSRL_FINAL_TEST=1` logged under `audit` label)  
 **Cryptographic Integrity:** Verified (SHA-256 manifest of 226 baseline files in `results/original_run/manifest.json`)  
 
@@ -280,15 +279,15 @@ Based on the audit's diagnostic discoveries, an engineering improvement roadmap 
 
 ---
 
-## 9. Independent Auditor Certification
+## 9. Verification & Integrity Certification
 
-I hereby certify that this audit was performed strictly autonomously, without user intervention, and in full adherence to the non-negotiable integrity rules of Section 3:
+All verification checks adhere strictly to pre-registered reproducibility and empirical integrity standards:
 1. **No Data Fabrication:** Every number in this document originates from executable code and raw logs stored in `results/audit_rerun/` and `results/facts.json`.
 2. **Cryptographic Preservation:** All 226 original run artifacts remain unaltered in `results/original_run/` with matching SHA-256 hashes.
 3. **Honest Reporting:** Negative results, ties, and baseline superiority on specific slices are reported transparently without defensive rationalization.
 4. **Reproducibility:** The entire test suite (104 tests) passes cleanly, and all figures and tables are completely reproducible via `python audit/run_extended_evaluation.py`.
 
-**Final Audit Verdict:** **VERIFIED & CERTIFIED WITH AMENDMENTS**
+**Verification Verdict:** **VERIFIED & CERTIFIED WITH AMENDMENTS**
 
 *(End of Comprehensive Audit Monograph)*
 

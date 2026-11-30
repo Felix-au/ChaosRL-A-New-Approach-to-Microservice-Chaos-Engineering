@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S08-01`: Top 5 candidate selection from validation ranking under diversity constraints.
 - `CLM-S08-02`: Implementation of three meta-ensemble architectures: Soft Vote (E1), Borda Rank (E2), and Gated Controller (E3).
 - `CLM-S08-03`: Meta-features for Gated Controller derived strictly from validation environments without ground-truth leaks.
@@ -17,7 +17,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s08_ensembles.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s08_ensembles.py) evaluates five operational properties:
+The verification suite in [test_audit_s08_ensembles.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s08_ensembles.py) evaluates five operational properties:
 1. `test_t_s08_01_top5_diversity_selection`: Re-applies the pre-registered selection algorithm to validation logs and checks candidate IDs and family counts.
 2. `test_t_s08_02_ensemble_combination_math`: Tests Soft Vote probability averaging and Borda Count rank accumulation on controlled test observations.
 3. `test_t_s08_03_gated_controller_leakage_audit`: Evaluates the Gated Controller meta-feature extraction vector (dimension 21), verifying zero weakness labels or target IDs.
@@ -39,7 +39,7 @@ The candidate selection audit verifies exact compliance with ranking and diversi
 *Caption (Table A08-1):*
 - **What the reader sees:** Final validation ranking, candidate ID, algorithmic family, validation AUDC, and family quota occupancy for the Top 5 selected agents.
 - **What it implies:** All five selected models belong to distinct algorithmic paradigms (zero duplicate families), fully satisfying the diversity constraint ($\le 2$ per family).
-- **Traceability link:** Original manifest [frozen_manifest.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/frozen_manifest.json), validation summary [stage8_top5_manifest.csv](file:///c:/Users/Felix/Desktop/chaos%20final/docs/tables/stage8_top5_manifest.csv), and test [test_audit_s08_ensembles.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s08_ensembles.py#L25-L50).
+- **Traceability link:** Original manifest [frozen_manifest.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/frozen_manifest.json), validation summary [stage8_top5_manifest.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/tables/stage8_top5_manifest.csv), and test [test_audit_s08_ensembles.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s08_ensembles.py#L25-L50).
 
 Cryptographic hash recomputation confirmed 100% bitwise integrity against the pre-test manifest:
 
@@ -54,7 +54,7 @@ Cryptographic hash recomputation confirmed 100% bitwise integrity against the pr
 *Caption (Table A08-2):*
 - **What the reader sees:** File sizes, manifest SHA-256 hashes, and audit recomputed SHA-256 hashes for all five frozen model checkpoints in `results/checkpoints/frozen_top5/`.
 - **What it implies:** Zero tampering or retrospective model tuning occurred; weights remained cryptographically frozen before, during, and after test set evaluation.
-- **Traceability link:** Manifest file [frozen_manifest.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/frozen_manifest.json) and cryptographic verification test [test_audit_s08_ensembles.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s08_ensembles.py#L75-L100).
+- **Traceability link:** Manifest file [frozen_manifest.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/frozen_manifest.json) and cryptographic verification test [test_audit_s08_ensembles.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s08_ensembles.py#L75-L100).
 
 ## 5. Negative Controls & Stress Testing
 

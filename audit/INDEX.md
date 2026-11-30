@@ -1,8 +1,7 @@
 # ChaosRL Independent Research Audit: Master Index & Sitemap
 
-- **Repository:** `c:\Users\Felix\Desktop\chaos final`
-- **Auditor Role:** Independent Verification Engineer & Research Auditor
-- **Audit Mandate:** Autonomous verification, empirical recomputation, negative control testing, and documentation reconciliation.
+- **Repository:** [ChaosRL on GitHub](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering)
+- **Audit Scope:** Empirical recomputation, negative control testing, and documentation reconciliation.
 - **Audit Date:** October 2026
 
 ---

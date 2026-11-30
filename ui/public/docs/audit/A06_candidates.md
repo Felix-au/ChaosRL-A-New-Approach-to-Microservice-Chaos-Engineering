@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S06-01`: All 12 candidate architectures initialize, execute forward passes, and output valid masked actions across system sizes.
 - `CLM-S06-02`: Architecture diversity across 8 distinct machine learning paradigms.
 - `CLM-S06-03`: Model parameter count ceiling strictly $< 1,000,000$ parameters across all candidates.
@@ -17,7 +17,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s06_candidates.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s06_candidates.py) evaluates five key properties:
+The verification suite in [test_audit_s06_candidates.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s06_candidates.py) evaluates five key properties:
 1. `test_t_s06_01_all_12_forward_passes_and_masking`: Instantiates each candidate (C01..C12) in `ChaosEnv` ($N=20$) and asserts that selected actions are valid integers $\in [0, \text{num\_actions}-1]$ and possess `mask[action] == 1`.
 2. `test_t_s06_02_overfit_single_service_toy`: Evaluates policy execution on a micro-system ($N=6$), verifying step transitions and reward feedback.
 3. `test_t_s06_03_shuffled_control_drop`: Tests whether permuting observation node features alters action selection, confirming state dependence.
@@ -46,7 +46,7 @@ The candidate pool architecture and throughput audit confirms the documented spe
 *Caption (Table A06-1):*
 - **What the reader sees:** Architecture, algorithmic family, parameter count, and CPU inference throughput across all 12 candidate agents in the Stage 6 pool.
 - **What it implies:** The pool spans 8 distinct machine learning families (policy gradient, structure-aware, recurrent, value-based, curriculum, imitation, curiosity, and supervised ranking), all operating under identical action masking.
-- **Traceability link:** Registry [registry.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/agents/candidates/registry.py#L1-L60), smoke runner [smoke_runner.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/agents/candidates/smoke_runner.py#L25-L65), and test [test_audit_s06_candidates.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s06_candidates.py#L20-L45).
+- **Traceability link:** Registry [registry.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/agents/candidates/registry.py#L1-L60), smoke runner [smoke_runner.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/agents/candidates/smoke_runner.py#L25-L65), and test [test_audit_s06_candidates.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s06_candidates.py#L20-L45).
 
 The parameter budget audit demonstrates conservative hardware utilization:
 
@@ -64,7 +64,7 @@ The parameter budget audit demonstrates conservative hardware utilization:
 *Caption (Table A06-2):*
 - **What the reader sees:** Parameter counts grouped by architecture family compared against the 1,000,000 parameter budget ceiling and memory footprints.
 - **What it implies:** Every model in the pool utilizes under 5% of the maximum allowed parameter budget, guaranteeing rapid CPU training and strict compliance with the 9 GB peak RAM constraint.
-- **Traceability link:** Original metrics in [stage6_candidate_smoke_benchmarks.csv](file:///c:/Users/Felix/Desktop/chaos%20final/docs/tables/stage6_candidate_smoke_benchmarks.csv), registry [registry.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/agents/candidates/registry.py), and test [test_audit_s06_candidates.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s06_candidates.py#L75-L95).
+- **Traceability link:** Original metrics in [stage6_candidate_smoke_benchmarks.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/tables/stage6_candidate_smoke_benchmarks.csv), registry [registry.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/agents/candidates/registry.py), and test [test_audit_s06_candidates.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s06_candidates.py#L75-L95).
 
 ## 5. Negative Controls & Stress Testing
 
@@ -77,7 +77,7 @@ Negative controls validated the sensitivity of the test harness:
 
 ## 6. Discrepancy & Anomaly Analysis
 
-- **Topology-Agnostic Node Scoring:** In [networks.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/agents/candidates/networks.py#L45-L80), `MLPScorer` and `GNNScorer` map per-node feature representations $(N, d)$ to $(N, 18)$ action logits independently of system size $N$. This design ensures zero architectural friction when deploying policies across variable-sized topologies ($N=20 \to 100 \to 300$).
+- **Topology-Agnostic Node Scoring:** In [networks.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/agents/candidates/networks.py#L45-L80), `MLPScorer` and `GNNScorer` map per-node feature representations $(N, d)$ to $(N, 18)$ action logits independently of system size $N$. This design ensures zero architectural friction when deploying policies across variable-sized topologies ($N=20 \to 100 \to 300$).
 - **Single-Thread CPU Pinning:** `torch.set_num_threads(1)` is strictly enforced in all model files, preventing multi-threaded contention during multi-process parallel evaluation.
 
 ## 7. Impact on Downstream Stages & System Safety

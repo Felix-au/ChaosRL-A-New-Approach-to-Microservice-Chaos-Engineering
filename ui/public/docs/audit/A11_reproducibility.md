@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S11-01`: End-to-end clean slate reproducibility via `python -m chaosrl quick`.
 - `CLM-S11-02`: Deterministic stage execution and byte-identical outputs across runs.
 - `CLM-S11-03`: Codebase portability without hardcoded local developer paths or network sockets.
@@ -16,7 +16,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s11_reproducibility.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s11_reproducibility.py) evaluates three primary areas:
+The verification suite in [test_audit_s11_reproducibility.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s11_reproducibility.py) evaluates three primary areas:
 1. `test_t_s11_01_cli_quick_mode_execution`: Executes `python -m chaosrl quick` as an isolated subprocess and confirms return code 0 and successful completion output.
 2. `test_t_s11_02_deterministic_stage_rerun`: Re-runs `python -m chaosrl check --stage 3` across multiple invocations, asserting deterministic output generation and return code 0.
 3. `test_t_s11_03_codebase_security_and_portability`: Traverses all Python source files in `src/`, scanning for forbidden patterns such as hardcoded user paths (`c:\users\`, `/home/`) or socket network calls (`requests.post('http`, `urllib.request.urlopen`).
@@ -38,7 +38,7 @@ The verification of all CLI subcommands is tabulated below:
 *Caption (Table A11-1):*
 - **What the reader sees:** Verification outcomes, exit codes, and execution runtimes for all entrypoint subcommands in the `chaosrl` CLI.
 - **What it implies:** Every CLI workflow terminates cleanly with exit code 0, and the automated `quick` mode provides complete pipeline verification in under two seconds.
-- **Traceability link:** CLI entrypoint [cli.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/cli.py) and test [test_audit_s11_reproducibility.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s11_reproducibility.py#L15-L55).
+- **Traceability link:** CLI entrypoint [cli.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/cli.py) and test [test_audit_s11_reproducibility.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s11_reproducibility.py#L15-L55).
 
 The codebase hygiene and system resource audit results are confirmed below:
 
@@ -54,7 +54,7 @@ The codebase hygiene and system resource audit results are confirmed below:
 *Caption (Table A11-2):*
 - **What the reader sees:** Verification checks across hardware constraints, thread management, memory budgets, and security invariants.
 - **What it implies:** The repository operates strictly within defined machine boundaries (CPU-only, peak RAM $< 1.5$ GB vs 9.0 GB ceiling) with zero network leakage or path brittleness.
-- **Traceability link:** Configuration [pyproject.toml](file:///c:/Users/Felix/Desktop/chaos%20final/pyproject.toml) and security scan [test_audit_s11_reproducibility.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s11_reproducibility.py#L60-L85).
+- **Traceability link:** Configuration [pyproject.toml](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/pyproject.toml) and security scan [test_audit_s11_reproducibility.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s11_reproducibility.py#L60-L85).
 
 ## 5. Negative Controls & Stress Testing
 

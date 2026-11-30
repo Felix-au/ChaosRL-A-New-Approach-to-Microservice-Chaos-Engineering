@@ -1,14 +1,13 @@
 # ChaosRL Independent Audit: Pre-Registered Re-Evaluation Plan
 
 - **Pre-Registration Timestamp:** 2026-10-29T01:25:00+05:30
-- **Auditor Role:** Independent Verification Engineer & Research Auditor
 - **Status:** **LOCKED & PRE-REGISTERED PRIOR TO TEST-SET ACCESS**
 
 ---
 
 ## 1. Purpose and Governance
 
-In accordance with Section 3 (Integrity Rules), Section 4 (Re-evaluation Policy), and Section 5.6 (Test-Set Lock), this document formally pre-registers the complete experimental design, system cohort partitions, candidate methods, primary metrics, statistical procedures, and decision rules before any audit evaluation touches the locked test set.
+In accordance with pre-registered empirical integrity controls and test-set lock policies, this document formally pre-registers the complete experimental design, system cohort partitions, candidate methods, primary metrics, statistical procedures, and decision rules before any audit evaluation touches the locked test set.
 
 No parameter, hyperparameter, model weight, or prompt may be adjusted in response to rerun results. All access to locked test seeds (`200,000` to `200,199`) is programmatically audited in `results/test_access_log.csv` under the label `audit`.
 
@@ -16,7 +15,7 @@ No parameter, hyperparameter, model weight, or prompt may be adjusted in respons
 
 ## 2. System Cohort Sizing and Seed Partitions
 
-All test systems are instantiated deterministically from the locked seed range `[200,000, 200,199]`. To ensure rigorous statistical power while respecting the 35-minute P5 time allocation and CPU execution constraints, the audit test evaluation partitions the seed space as follows:
+All test systems are instantiated deterministically from the locked seed range `[200,000, 200,199]`. To ensure rigorous statistical power while respecting CPU execution constraints, the audit test evaluation partitions the seed space as follows:
 
 ### 2.1 Core Scale 100 Cohort ($N=100$, Budget $B=100$)
 - **Original Slice (Identifiable):** Seeds `200,000` through `200,009` ($n=10$ systems).

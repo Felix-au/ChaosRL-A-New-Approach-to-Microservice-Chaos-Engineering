@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S04-01`: Scale 100 discrete action catalog size is exactly 1,800.
 - `CLM-S04-02`: Damage Maximizer probe return under $R_2$ is negative (observed: $-3.82$).
 - `CLM-S04-03`: Random exploration policy return under $R_2$ is negative due to collateral damage (observed: $-20.85$).
@@ -17,7 +17,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s04_environment.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s04_environment.py) executes five targeted verification modules:
+The verification suite in [test_audit_s04_environment.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s04_environment.py) executes five targeted verification modules:
 1. `test_t_s04_01_gymnasium_api_and_action_catalog`: Verifies episode step lifecycle, exact termination at the experiment budget, and masking of illegal actions (service 0 container kill).
 2. `test_t_s04_02_zero_hidden_information_leak`: Automated security scan searching for forbidden tokens (`target_service_ids`, `required_fault_types`, `planted_weaknesses`, `ground_truth`) across observation keys, feature tensors, and info metadata.
 3. `test_t_s04_03_reward_formulation_and_safety`: Step-by-step mathematical recomputation of sparse ($R_1$), default ($R_2$), and shaped ($R_3$) reward values against recorded damage and duplicate action counters.
@@ -42,7 +42,7 @@ The structural inspection confirms the observation and action specifications acr
 *Caption (Table A04-1):*
 - **What the reader sees:** Detailed feature layout and dimensionality specifications for both Black-Box and Gray-Box observation modes in ChaosEnv.
 - **What it implies:** Telemetry signals scale strictly as $\mathcal{O}(N)$ without leaking planted weakness identities or target service IDs.
-- **Traceability link:** Environment class [ChaosEnv](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/env/chaos_env.py#L82-L91), feature constructor [_get_observation](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/env/chaos_env.py#L219-L260), and test [test_audit_s04_environment.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s04_environment.py#L85-L105).
+- **Traceability link:** Environment class [ChaosEnv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/env/chaos_env.py#L82-L91), feature constructor [_get_observation](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/env/chaos_env.py#L219-L260), and test [test_audit_s04_environment.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s04_environment.py#L85-L105).
 
 The reward function analysis confirms that $R_2$ successfully enforces damage minimization:
 
@@ -55,7 +55,7 @@ The reward function analysis confirms that $R_2$ successfully enforces damage mi
 *Caption (Table A04-2):*
 - **What the reader sees:** Mathematical formulation and safety penalty terms across the three evaluated reward functions ($R_1$, $R_2$, $R_3$).
 - **What it implies:** Default reward $R_2$ establishes a Pareto frontier by heavily penalizing destructive outages, preventing learned agents from collapsing into destructive brute-force denial-of-service behaviors.
-- **Traceability link:** Environment reward logic [chaos_env.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/env/chaos_env.py#L175-L188), adversarial probe [probes.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/env/probes.py#L41-L95), and test [test_audit_s04_environment.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s04_environment.py#L55-L84).
+- **Traceability link:** Environment reward logic [chaos_env.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/env/chaos_env.py#L175-L188), adversarial probe [probes.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/env/probes.py#L41-L95), and test [test_audit_s04_environment.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s04_environment.py#L55-L84).
 
 ## 5. Negative Controls & Stress Testing
 

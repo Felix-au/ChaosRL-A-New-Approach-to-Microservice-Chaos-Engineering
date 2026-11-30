@@ -1,7 +1,6 @@
 # ChaosRL Independent Audit: Extended Re-Evaluation Disclosure Report
 
 - **Date:** 2026-10-28 20:59:12 UTC
-- **Auditor Role:** Independent Verification Engineer & Research Auditor
 - **Status:** **EMPIRICAL EXECUTION COMPLETE**
 - **Test Lock Compliance:** `CHAOSRL_FINAL_TEST=1` logged in `results/test_access_log.csv` under command `audit-extended-eval`.
 

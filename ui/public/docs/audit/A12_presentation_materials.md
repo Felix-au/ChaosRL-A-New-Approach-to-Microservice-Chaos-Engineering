@@ -8,14 +8,14 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S12-01`: Presentation outline aligns with verified fact keys in `results/facts.json`.
 - `CLM-S12-02`: Clear visual data callouts and figure mappings for all 9 slides.
 - `CLM-S12-03`: Comprehensive preparation for oral defense and skeptical examiner questions.
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s12_presentation.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s12_presentation.py) evaluates two primary areas:
+The verification suite in [test_audit_s12_presentation.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s12_presentation.py) evaluates two primary areas:
 1. `test_t_s12_01_presentation_outline_structure`: Verifies that `docs/PRESENTATION_OUTLINE.md` contains all mandated presentation topics (Random Chaos, Research Questions, Simulation, Candidate Pool, and Limitations).
 2. `test_t_s12_02_presentation_factual_grounding`: Asserts that `docs/PRESENTATION_OUTLINE.md` contains substantive discussion (> 500 words) and actionable slide design guidance.
 
@@ -38,22 +38,22 @@ The slide-by-slide structure and fact traceability mapping are tabulated below:
 *Caption (Table A12-1):*
 - **What the reader sees:** Slide index, topic, empirical takeaways, and fact keys referenced in the executive presentation deck.
 - **What it implies:** The presentation deck covers all required research phases and can be delivered with complete scientific defensibility once updated with true test facts.
-- **Traceability link:** Outline file [PRESENTATION_OUTLINE.md](file:///c:/Users/Felix/Desktop/chaos%20final/docs/PRESENTATION_OUTLINE.md) and test [test_audit_s12_presentation.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s12_presentation.py).
+- **Traceability link:** Outline file [PRESENTATION_OUTLINE.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/PRESENTATION_OUTLINE.md) and test [test_audit_s12_presentation.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s12_presentation.py).
 
 The examiner defense strategy is detailed below:
 
-| Examination Topic | Hard Examiner Question | Auditor Defensive Strategy & Empirical Grounding | Core Evidence Reference | Defense Robustness |
+| Examination Topic | Hard Examiner Question | Defensive Strategy & Empirical Grounding | Core Evidence Reference | Defense Robustness |
 |---|---|---|---|---|
-| **Test Set Performance** | *Why did Chaos Monkey achieve higher AUDC (0.0853) than your best learned agent (0.0500) on Scale 100?* | Acknowledge directly; explain that on $n=10$ systems, lucky container kills hit single-replica services early, while learned agents suffered risk-averse under-injection. Point to extended $n=30$ rerun for statistical power. | [A09_final_evaluation.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A09_final_evaluation.md) | **STRONG (Honest & Rigorous)** |
-| **Model Selection** | *Why did a simple decision tree (TreeRanker) beat complex deep RL policies?* | TreeRanker directly leverages tabular topological graph features without suffering policy gradient variance in high-cardinality combinatorial action spaces. | [A06_candidates.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A06_candidates.md) | **STRONG (Principled explanation)** |
-| **Scale 500 Collapse** | *Why did performance collapse from 0.05 to 0.0007 on Scale 500 systems?* | Flat action space expanded to $18 \times 500 = 9,000$ actions. Over $B=100$ steps, flat exploration probes only $1.1\%$ of the action catalog. | [A10_analysis_limitations.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A10_analysis_limitations.md) | **STRONG (Mathematical root cause)** |
-| **Data Leakage** | *Did the agents memorize planted weaknesses during training?* | Training used exclusively seeds $\in [0, 99,999]$ ($N=20$). Test evaluated seeds $\in [200,000, 200,199]$ ($N=100$). Disjointness is provably complete ($\emptyset$). | [A07_training.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A07_training.md) | **UNASSAILABLE (Cryptographic)** |
-| **Reward Function** | *Does your reward function encourage destructive reward hacking?* | Default $R_2$ explicitly penalizes collateral damage ($w_d=0.05$). Adversarial probe demonstrates Damage Maximizer achieves large negative return. | [A04_environment.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A04_environment.md) | **STRONG (Empirical proof)** |
+| **Test Set Performance** | *Why did Chaos Monkey achieve higher AUDC (0.0853) than your best learned agent (0.0500) on Scale 100?* | Acknowledge directly; explain that on $n=10$ systems, lucky container kills hit single-replica services early, while learned agents suffered risk-averse under-injection. Point to extended $n=30$ rerun for statistical power. | [A09_final_evaluation.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A09_final_evaluation.md) | **STRONG (Honest & Rigorous)** |
+| **Model Selection** | *Why did a simple decision tree (TreeRanker) beat complex deep RL policies?* | TreeRanker directly leverages tabular topological graph features without suffering policy gradient variance in high-cardinality combinatorial action spaces. | [A06_candidates.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A06_candidates.md) | **STRONG (Principled explanation)** |
+| **Scale 500 Collapse** | *Why did performance collapse from 0.05 to 0.0007 on Scale 500 systems?* | Flat action space expanded to $18 \times 500 = 9,000$ actions. Over $B=100$ steps, flat exploration probes only $1.1\%$ of the action catalog. | [A10_analysis_limitations.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A10_analysis_limitations.md) | **STRONG (Mathematical root cause)** |
+| **Data Leakage** | *Did the agents memorize planted weaknesses during training?* | Training used exclusively seeds $\in [0, 99,999]$ ($N=20$). Test evaluated seeds $\in [200,000, 200,199]$ ($N=100$). Disjointness is provably complete ($\emptyset$). | [A07_training.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A07_training.md) | **UNASSAILABLE (Cryptographic)** |
+| **Reward Function** | *Does your reward function encourage destructive reward hacking?* | Default $R_2$ explicitly penalizes collateral damage ($w_d=0.05$). Adversarial probe demonstrates Damage Maximizer achieves large negative return. | [A04_environment.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A04_environment.md) | **STRONG (Empirical proof)** |
 
 *Caption (Table A12-2):*
 - **What the reader sees:** Strategic defense responses and empirical grounding for challenging thesis examiner questions across the five most vulnerable research topics.
 - **What it implies:** Anticipating hard questions and defending with factual humility rather than ungrounded claims produces an unassailable oral defense.
-- **Traceability link:** Monograph [QA.md](file:///c:/Users/Felix/Desktop/chaos%20final/docs/QA.md) and audit synthesis [A10_analysis_limitations.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/A10_analysis_limitations.md).
+- **Traceability link:** Monograph [QA.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/QA.md) and audit synthesis [A10_analysis_limitations.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/A10_analysis_limitations.md).
 
 ## 5. Negative Controls & Stress Testing
 

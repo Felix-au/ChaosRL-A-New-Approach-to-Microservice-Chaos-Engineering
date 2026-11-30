@@ -2,7 +2,7 @@
 
 **Author:** Harshit Soni (Felix-au) & Aarav Pratap Singh  
 **Date:** October 2026  
-**Repository:** `c:\Users\Felix\Desktop\chaos final`  
+**Repository:** [ChaosRL on GitHub](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering)  
 **License:** MIT Open Source  
 
 ---

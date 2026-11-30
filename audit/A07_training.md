@@ -8,7 +8,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S07-01`: 36 completed training runs across 12 candidates $\times$ 3 random seeds.
 - `CLM-S07-02`: Loss trajectories and evaluation curves logged in structured JSON metrics files.
 - `CLM-S07-03`: Total training compute budget utilized is well under the 36-hour wall-clock constraint.
@@ -17,7 +17,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s07_training.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s07_training.py) executes five verification modules:
+The verification suite in [test_audit_s07_training.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s07_training.py) executes five verification modules:
 1. `test_t_s07_01_training_metrics_integrity`: Reads all 36 JSON metrics files in `results/training/`, asserting non-empty steps, valid candidate IDs, and finite reward statistics.
 2. `test_t_s07_02_tuning_playbook_logic`: Re-evaluates tuning decisions in `results/tuning_log.csv` against the mathematical threshold $\Delta > 1 \text{ SE}$.
 3. `test_t_s07_03_seed_provenance`: Verifies set disjointness between observed training seeds and validation/test ranges.
@@ -40,7 +40,7 @@ The audit of the automated tuning playbook confirms strict mathematical decision
 *Caption (Table A07-1):*
 - **What the reader sees:** Pre- and post-tuning validation metrics, empirical deltas, and standard error thresholds for the six below-median candidates in Round 2.
 - **What it implies:** Tuning strictly followed the pre-registered decision playbook without cherry-picking: only candidates exhibiting improvements exceeding one standard error (C04, C05) were accepted; all others were reverted to preserve baseline weights.
-- **Traceability link:** Original tuning ledger [tuning_log.csv](file:///c:/Users/Felix/Desktop/chaos%20final/results/tuning_log.csv) and test suite [test_audit_s07_training.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s07_training.py#L40-L70).
+- **Traceability link:** Original tuning ledger [tuning_log.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/tuning_log.csv) and test suite [test_audit_s07_training.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s07_training.py#L40-L70).
 
 Seed provenance and partition isolation results confirm complete split independence:
 
@@ -53,7 +53,7 @@ Seed provenance and partition isolation results confirm complete split independe
 *Caption (Table A07-2):*
 - **What the reader sees:** Seed boundaries, counts, and pairwise set intersections across training, validation, and test splits.
 - **What it implies:** Seed disjointness is absolute ($\text{Train} \cap \text{Val} \cap \text{Test} = \emptyset$), preventing data leakage or memorization of validation/test topologies.
-- **Traceability link:** Pre-registered plan [preregistered_plan.md](file:///c:/Users/Felix/Desktop/chaos%20final/audit/preregistered_plan.md#L20-L40), metrics logs [results/training/](file:///c:/Users/Felix/Desktop/chaos%20final/results/training/), and test [test_audit_s07_training.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s07_training.py#L75-L100).
+- **Traceability link:** Pre-registered plan [preregistered_plan.md](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/preregistered_plan.md#L20-L40), metrics logs [results/training/](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/training/), and test [test_audit_s07_training.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s07_training.py#L75-L100).
 
 ## 5. Negative Controls & Stress Testing
 

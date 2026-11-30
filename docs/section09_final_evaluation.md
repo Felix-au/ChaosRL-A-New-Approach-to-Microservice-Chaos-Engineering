@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-The objective of Section 09 is to conduct the definitive, single-run empirical evaluation of ChaosRL on locked, held-out test systems. In accordance with Section 3 (Integrity Rules) and Section 5.6 (Test-Set Lock), the test set is evaluated exactly once, following the cryptographic freeze of model weights.
+The objective of Section 09 is to conduct the definitive, single-run empirical evaluation of ChaosRL on locked, held-out test systems. In accordance with strict empirical integrity rules and test-set locking, the test set is evaluated exactly once, following the cryptographic freeze of model weights.
 
 This evaluation delivers definitive answers to our four foundational research questions:
 - **RQ1 (Discovery Efficiency vs. Chaos Monkey):** Does a learned chaos engineering agent discover more planted architectural weaknesses per experiment, with less customer damage, than Netflix Chaos Monkey and non-learned baselines?

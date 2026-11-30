@@ -6,7 +6,7 @@ The objective of Section 07 is to train all twelve candidate agents across multi
 
 This stage addresses three fundamental research imperatives:
 1. **Multi-Seed Stability:** Machine learning policies in complex combinatorial environments can be sensitive to initialization seeds. Evaluating each candidate across three independent training seeds ($10, 20, 30$) ensures that reported performance reflects genuine algorithmic superiority rather than lucky seed initialization.
-2. **Autonomous Tuning Without Human Gates (Section 5.5):** To maintain strict autonomy without user intervention, an automated tuning loop proposes, tests, and evaluates hyperparameter adjustments from a pre-registered playbook on validation systems only.
+2. **Automated Validation-Guided Tuning:** An automated tuning loop proposes, tests, and evaluates hyperparameter adjustments from a pre-registered playbook on validation systems only.
 3. **Representation Grounding via Shuffled-Observation Invariant:** To prove that trained agents genuinely exploit dynamic service telemetry and structural graph topology (rather than memorizing static procedural seed artifacts), we conduct a shuffled-observation control test where node features are randomly permuted.
 
 ## 2. What Was Implemented

@@ -13,5 +13,5 @@
 *Caption (Table A11-1):*
 - **What the reader sees:** Verification outcomes, exit codes, and execution runtimes for all entrypoint subcommands in the `chaosrl` CLI.
 - **What it implies:** Every CLI workflow terminates cleanly with exit code 0, and the automated `quick` mode provides complete pipeline verification in under two seconds.
-- **Traceability link:** CLI entrypoint [cli.py](file:///c:/Users/Felix/Desktop/chaos%20final/src/chaosrl/cli.py) and test [test_audit_s11_reproducibility.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s11_reproducibility.py#L15-L55).
+- **Traceability link:** CLI entrypoint [cli.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/src/chaosrl/cli.py) and test [test_audit_s11_reproducibility.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s11_reproducibility.py#L15-L55).
 

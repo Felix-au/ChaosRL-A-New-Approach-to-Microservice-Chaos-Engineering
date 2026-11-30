@@ -26,7 +26,7 @@ This ledger documents architectural choices, deviations from default configurati
 ---
 
 ### [D04] 2026-10-28 12:32 UTC — Strict Seed Range Partitioning
-- **Context:** Section 3 Integrity Rule 5 requires non-overlapping splits for training, validation, and test systems.
+- **Context:** Strict evaluation governance requires non-overlapping splits for training, validation, and test systems.
 - **Decision:** Enforced three disjoint seed ranges in `configs/seeds.yaml`:
   - Training: `0` to `99,999`
   - Validation: `100,000` to `100,099` (100 systems)

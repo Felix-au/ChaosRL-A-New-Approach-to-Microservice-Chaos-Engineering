@@ -3,7 +3,7 @@
 ## 1. Executive Summary & Verdict
 
 - **Audit Verdict:** **DISCREPANCY IDENTIFIED (PROSE UNRECONCILED WITH TEST EVIDENCE)**
-- **Primary Finding:** An independent recomputation of all Stage 9 test evaluations from raw trajectory logs ([scale100_raw_results.pkl](file:///c:/Users/Felix/Desktop/chaos%20final/results/scale100_raw_results.pkl)) confirms the arithmetic accuracy of the values registered in [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json) and [stage9_main_comparison_scale100.csv](file:///c:/Users/Felix/Desktop/chaos%20final/docs/tables/stage9_main_comparison_scale100.csv).
+- **Primary Finding:** An independent recomputation of all Stage 9 test evaluations from raw trajectory logs ([scale100_raw_results.pkl](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/scale100_raw_results.pkl)) confirms the arithmetic accuracy of the values registered in [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json) and [stage9_main_comparison_scale100.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/tables/stage9_main_comparison_scale100.csv).
 - **Critical Audit Disclosure:** A severe discrepancy exists between the empirical evidence and the documented narrative:
   1. In the actual Scale 100 test set evaluation ($n=10$ systems), **Chaos Monkey (Faithful) achieved an AUDC of 0.0853**, whereas **ChaosRL Top-1 achieved 0.0500** and **ChaosRL Soft-Vote Ensemble achieved 0.0500**.
   2. The Wilcoxon signed-rank test with Holm-Bonferroni correction yielded an adjusted $p$-value of **1.0000** for all comparisons, demonstrating zero statistically significant advantage over Chaos Monkey or Heuristic Expert.
@@ -11,7 +11,7 @@
 
 ## 2. Scope & Verified Claims
 
-This audit section verifies the following claims registered in [claim_ledger.csv](file:///c:/Users/Felix/Desktop/chaos%20final/audit/claim_ledger.csv):
+This audit section verifies the following claims registered in [claim_ledger.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/audit/claim_ledger.csv):
 - `CLM-S09-01`: Scale 100 final test evaluation across 10 held-out systems (seeds 200,000..200,009).
 - `CLM-S09-02`: Multi-scale zero-shot evaluation across scales $N \in \{20, 50, 100, 300, 500\}$.
 - `CLM-S09-03`: Generalization to unseen Family M mesh topologies.
@@ -23,7 +23,7 @@ This audit section verifies the following claims registered in [claim_ledger.csv
 
 ## 3. Independent Audit Methodology & Tests
 
-The verification suite in [test_audit_s09_evaluation.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s09_evaluation.py) executes eight independent verification procedures:
+The verification suite in [test_audit_s09_evaluation.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s09_evaluation.py) executes eight independent verification procedures:
 1. `test_t_s09_01_recompute_stage9_metrics_from_raw`: Loads `results/scale100_raw_results.pkl` and independently recomputes means and 95% bootstrap confidence intervals for all 11 methods.
 2. `test_t_s09_02_metric_granularity_bounds`: Calculates minimum distinguishable effect increments based on budget ($B=100$) and weakness counts ($8$ per system).
 3. `test_t_s09_03_statistical_engine_validation`: Validates Wilcoxon signed-rank implementation and step-down Holm-Bonferroni multiplicity control against synthetic ground truth.
@@ -49,7 +49,7 @@ The discrepancy between raw test logs, facts registry entries, and prose claims 
 *Caption (Table A09-1):*
 - **What the reader sees:** Direct comparison between raw test evaluation logs (`scale100_raw_results.pkl`), the machine facts registry (`results/facts.json`), and the prose text in `REPORT.md` and `docs/OVERALL.md`.
 - **What it implies:** A critical documentation discrepancy exists: while `facts.json` accurately recorded the real test numbers (Chaos Monkey 0.0853 vs ChaosRL 0.0500), the prose report and monograph retained ungrounded optimistic placeholder claims (0.2085 vs 0.0385) asserting an unsupported $5.4\times$ win.
-- **Traceability link:** Raw data [scale100_raw_results.pkl](file:///c:/Users/Felix/Desktop/chaos%20final/results/scale100_raw_results.pkl), registry [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json), and audit test [test_audit_s09_evaluation.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s09_evaluation.py#L165-L185).
+- **Traceability link:** Raw data [scale100_raw_results.pkl](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/scale100_raw_results.pkl), registry [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json), and audit test [test_audit_s09_evaluation.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s09_evaluation.py#L165-L185).
 
 Independent recomputation of the statistical hypothesis tests reveals that none of the claimed advantages achieve statistical significance:
 
@@ -63,7 +63,7 @@ Independent recomputation of the statistical hypothesis tests reveals that none 
 *Caption (Table A09-2):*
 - **What the reader sees:** Recomputed Wilcoxon signed-rank statistics, unadjusted $p$-values, and Holm-Bonferroni adjusted $p$-values for the four core statistical comparisons on Scale 100 ($n=10$ test systems).
 - **What it implies:** Under rigorous statistical testing on the 10-system sample, ChaosRL demonstrates zero statistically significant advantage over Chaos Monkey ($p=1.0$) or Heuristic Expert ($p=1.0$), and the ensemble achieves zero gain over Top-1 ($\Delta = 0.0000, p=1.0$).
-- **Traceability link:** Original statistical table [stage9_statistical_tests.csv](file:///c:/Users/Felix/Desktop/chaos%20final/docs/tables/stage9_statistical_tests.csv), facts [facts.json](file:///c:/Users/Felix/Desktop/chaos%20final/results/facts.json), and audit test [test_audit_s09_evaluation.py](file:///c:/Users/Felix/Desktop/chaos%20final/tests/audit/test_audit_s09_evaluation.py#L65-L100).
+- **Traceability link:** Original statistical table [stage9_statistical_tests.csv](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/docs/tables/stage9_statistical_tests.csv), facts [facts.json](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/results/facts.json), and audit test [test_audit_s09_evaluation.py](https://github.com/Felix-au/ChaosRL--A-New-Approach-to-Topology-Aware-Microservice-Chaos-Engineering/blob/master/tests/audit/test_audit_s09_evaluation.py#L65-L100).
 
 ## 5. Negative Controls & Stress Testing
 
