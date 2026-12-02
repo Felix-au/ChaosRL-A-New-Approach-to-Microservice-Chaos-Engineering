@@ -158,7 +158,7 @@ export const ApproachTab: React.FC<ApproachTabProps> = () => {
           {
             src: '/figures/stage2_calibration_distributions_v2.png',
             title: 'Empirical Fault Distribution Fits',
-            caption: 'Charcoal-gold ECDF fits across all 5 RCAEval fault modalities (Online Boutique fit vs. held-out Sock Shop).',
+            caption: 'ECDF fits across all 5 RCAEval fault modalities (Online Boutique fit vs. held-out Sock Shop).',
             darkBg: true
           },
           {
